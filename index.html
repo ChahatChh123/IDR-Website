@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Institute of Digital Risk — IDR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IM+Fell+English&family=Share+Tech+Mono&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;font-weight:300;background:#09090b;color:#f0ede8;overflow-x:hidden;cursor:none}
+
+:root{
+  --yellow:#FF6B1A;
+  --yellow-dim:#e05500;
+  --yellow-glow:rgba(255,107,26,0.15);
+  --black:#09090b;
+  --black2:#111113;
+  --surface:#141416;
+  --surface2:#1c1c1f;
+  --border:rgba(255,255,255,.07);
+  --border-y:rgba(255,107,26,.22);
+  --text:#f0ede8;
+  --muted:#7a7870;
+  --font-display:'Syne',sans-serif;
+  --font-serif:'IM Fell English',Georgia,serif;
+  --font-mono:'Share Tech Mono','Courier New',monospace;
+  --font-body:'Barlow',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --max:1240px
+}
+
+
+
+/* ── NOISE ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  background-size:200px 200px;pointer-events:none;z-index:1000;opacity:.5
+}
+
+
+
+/* ── CURSOR ── */
+#cursor{position:fixed;width:10px;height:10px;background:var(--yellow);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .3s,height .3s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(255,107,26,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .3s,height .3s}
+
+
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:72px;
+  background:transparent;
+  transition:background .4s var(--ease),backdrop-filter .4s,height .4s,border-color .4s;
+  border-bottom:1px solid transparent
+}
+nav.scrolled{
+  background:rgba(9,9,11,.85);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:60px
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo svg.shield{height:36px;width:auto;transition:height .4s}
+nav.scrolled .nav-logo svg.shield{height:28px}
+.nav-wordmark{display:flex;flex-direction:column;justify-content:center}
+.nav-wordmark-idr{font-family:var(--font-serif);font-size:20px;letter-spacing:4px;color:#fff;line-height:1}
+.nav-wordmark-sub{font-family:var(--font-mono);font-size:6.5px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--yellow);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-nav-ghost{font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--border);padding:9px 20px;cursor:none;transition:color .25s,border-color .25s}
+.btn-nav-ghost:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.btn-nav-cta{font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);background:var(--yellow);border:none;padding:10px 24px;cursor:none;transition:background .25s,transform .2s}
+.btn-nav-cta:hover{background:#fff;transform:translateY(-1px)}
+.nav-burger{display:none;background:none;border:none;cursor:none;flex-direction:column;gap:5px;padding:4px}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s}
+
+
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:110px 5vw 70px;
+  max-width:var(--max);margin:0 auto;
+  gap:64px;position:relative
+}
+.hero-blob{
+  position:fixed;top:-180px;right:-200px;
+  width:680px;height:680px;
+  background:radial-gradient(circle,rgba(255,107,26,.07) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+  animation:blobPulse 9s ease-in-out infinite
+}
+@keyframes blobPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.08) rotate(12deg)}}
+
+.hero-left{position:relative;z-index:2}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,107,26,.07);border:1px solid rgba(255,107,26,.2);
+  padding:6px 16px 6px 8px;margin-bottom:40px;
+  animation:fadeUp .8s var(--ease) both
+}
+.badge-dot{width:26px;height:26px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--black);flex-shrink:0}
+.badge-text{font-family:var(--font-mono);font-size:10px;font-weight:500;color:rgba(255,107,26,.9);letter-spacing:2px;text-transform:uppercase}
+
+.hero-h1{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:clamp(44px,5.5vw,82px);line-height:1.0;
+  letter-spacing:-1px;margin-bottom:28px;
+  animation:fadeUp .8s var(--ease) .12s both
+}
+.hero-h1 .accent{color:var(--yellow);font-style:italic}
+.hero-h1 .outline{-webkit-text-stroke:1.5px rgba(240,237,232,.3);color:transparent}
+
+.hero-sub{
+  font-size:16px;font-weight:300;line-height:1.8;color:var(--muted);
+  max-width:480px;margin-bottom:44px;
+  animation:fadeUp .8s var(--ease) .24s both
+}
+
+.hero-actions{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  animation:fadeUp .8s var(--ease) .36s both
+}
+.btn-cta-main{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--yellow);color:var(--black);
+  font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:16px 34px;border:none;cursor:none;
+  transition:background .3s,transform .25s
+}
+.btn-cta-main:hover{background:#fff;transform:translateY(-2px)}
+.btn-cta-main svg{transition:transform .3s}
+.btn-cta-main:hover svg{transform:translateX(4px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--text);font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  background:none;border:1px solid var(--border);padding:15px 26px;cursor:none;
+  transition:border-color .25s,background .25s
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+
+.hero-trust{
+  display:flex;align-items:center;gap:20px;margin-top:50px;
+  animation:fadeUp .8s var(--ease) .48s both
+}
+.trust-avatars{display:flex}
+.trust-avatars span{
+  width:34px;height:34px;border:2px solid var(--black);
+  margin-left:-10px;background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:10px;color:var(--muted)
+}
+.trust-avatars span:first-child{margin-left:0}
+.trust-text{font-size:13px;color:var(--muted);line-height:1.5}
+.trust-text strong{color:var(--text);font-weight:500}
+
+/* hero right */
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:14px;
+  animation:fadeUp .9s var(--ease) .2s both
+}
+
+.hero-card-main{
+  background:var(--surface);border:1px solid var(--border);
+  position:relative;overflow:hidden
+}
+.robot-scene{
+  width:100%;height:260px;
+  background:#0a0a12;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.robot-scene::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0L0 0 0 28' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.6'/%3E%3C/svg%3E");
+  pointer-events:none
+}
+.glow-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,107,26,0);animation:ringPulse 3.6s ease-in-out infinite;pointer-events:none;width:160px;height:160px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.glow-ring:nth-child(2){width:210px;height:210px;animation-delay:.25s}
+@keyframes ringPulse{0%,30%{border-color:rgba(255,107,26,0);opacity:0;transform:translate(-50%,-50%) scale(.8)}52%{border-color:rgba(255,107,26,.5);opacity:1;transform:translate(-50%,-50%) scale(1)}78%,100%{border-color:rgba(255,107,26,0);opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+#cube-left{animation:splitLeft 3.6s ease-in-out infinite;transform-origin:150px 130px}
+#cube-right{animation:splitRight 3.6s ease-in-out infinite;transform-origin:150px 130px}
+@keyframes splitLeft{0%,32%{transform:translateX(0) rotate(0deg)}52%,78%{transform:translateX(-26px) rotate(-4deg)}100%{transform:translateX(0) rotate(0deg)}}
+@keyframes splitRight{0%,32%{transform:translateX(0) rotate(0deg)}52%,78%{transform:translateX(26px) rotate(4deg)}100%{transform:translateX(0) rotate(0deg)}}
+#crack{animation:crackGlow 3.6s ease-in-out infinite}
+@keyframes crackGlow{0%,30%{opacity:0;stroke-width:1}48%{opacity:1;stroke-width:3}78%{opacity:.4;stroke-width:1.5}100%{opacity:0}}
+#burst{animation:burstAnim 3.6s ease-in-out infinite;transform-origin:150px 130px}
+@keyframes burstAnim{0%,38%{opacity:0;transform:scale(.3)}53%{opacity:1;transform:scale(1)}75%{opacity:0;transform:scale(1.2)}100%{opacity:0;transform:scale(.3)}}
+#robot-g{animation:robotRise 3.6s ease-in-out infinite}
+@keyframes robotRise{0%,28%{transform:translateY(70px);opacity:0}50%,76%{transform:translateY(0);opacity:1}100%{transform:translateY(70px);opacity:0}}
+#eye-l,#eye-r{animation:blink 3.6s ease-in-out infinite}
+@keyframes blink{0%,58%,63%,100%{ry:4}60%{ry:.4}}
+#ant-ping{animation:antPing 3.6s ease-in-out infinite}
+@keyframes antPing{0%,45%{r:3;opacity:0}55%{r:3;opacity:1}62%{r:8;opacity:0}100%{r:3;opacity:0}}
+.sp{animation:spFly 3.6s ease-in-out infinite}
+@keyframes spFly{0%,40%{opacity:0;r:0}56%{opacity:1;r:3}72%{opacity:0;r:1}100%{opacity:0;r:0}}
+#floor-shadow{animation:fShadow 3.6s ease-in-out infinite;transform-origin:150px 230px}
+@keyframes fShadow{0%,30%{opacity:0;transform:scaleX(.3)}52%{opacity:.4;transform:scaleX(1)}78%{opacity:.1;transform:scaleX(1.1)}100%{opacity:0;transform:scaleX(.3)}}
+.float-badge{
+  position:absolute;top:18px;right:18px;
+  background:var(--yellow);color:var(--black);
+  font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 14px;animation:floatBadge 3s ease-in-out infinite;z-index:3
+}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.hero-card-body{padding:20px 24px}
+.hero-card-label{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.hero-card-title{font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.hero-card-meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);display:flex;gap:18px}
+
+.hero-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:20px 18px;position:relative;overflow:hidden;
+  transition:border-color .3s
+}
+.stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,26,.04),transparent);opacity:0;transition:opacity .3s}
+.stat-card:hover{border-color:var(--border-y)}
+.stat-card:hover::before{opacity:1}
+.stat-num{font-family:var(--font-serif);font-size:28px;color:var(--yellow);line-height:1;margin-bottom:4px}
+.stat-lbl{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1px;color:var(--muted);line-height:1.4;text-transform:uppercase}
+
+
+
+/* ── PIPELINE CARD (hero) ── */
+
+
+
+/* ── MARQUEE ── */
+.marquee-section{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:18px 0;overflow:hidden
+}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:marquee 32s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+.marquee-dot{color:var(--yellow);font-size:16px;line-height:0}
+
+
+
+/* ── ABOUT ── */
+#about{padding:120px 5vw;max-width:var(--max);margin:0 auto;position:relative}
+#about::before{content:'';position:absolute;top:0;left:5vw;right:5vw;height:1px;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+
+.section-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--yellow);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--yellow);display:inline-block}
+
+.section-heading{font-family:var(--font-serif);font-weight:400;font-size:clamp(32px,3.5vw,50px);line-height:1.1;margin-bottom:36px}
+.section-heading .accent{color:var(--yellow);font-style:italic}
+.section-heading .dim{color:var(--muted)}
+
+.about-body p{font-size:16px;line-height:1.9;color:rgba(255,255,255,.58);margin-bottom:24px;font-weight:300}
+.about-body p:last-child{margin-bottom:0}
+.about-body strong{color:rgba(255,255,255,.85);font-weight:500}
+
+.about-right{display:flex;flex-direction:column;gap:1px}
+.about-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:26px 28px;position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s
+}
+.about-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--yellow);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease)}
+.about-card:hover{border-color:var(--border-y);background:#161618}
+.about-card:hover::before{transform:scaleY(1)}
+.about-card-title{font-family:var(--font-mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:7px}
+.about-card-value{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);line-height:1.35}
+.about-card-icon{margin-bottom:12px}
+
+
+
+/* ── SERVICES ── */
+#services{padding:0 5vw 120px;max-width:var(--max);margin:0 auto}
+
+.services-header{margin-bottom:60px}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:60px}
+
+.service-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:36px 32px;position:relative;overflow:hidden;
+  transition:border-color .4s,transform .3s,background .3s;cursor:none
+}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--yellow);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease)
+}
+.service-card:hover{border-color:var(--border-y);transform:translateY(-4px);background:#141416}
+.service-card:hover::after{transform:scaleX(1)}
+
+.service-num{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:28px}
+.service-icon{margin-bottom:20px}
+.service-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:14px;color:var(--text)}
+.service-desc{font-size:14px;line-height:1.75;color:var(--muted);font-weight:300;margin-bottom:24px}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.service-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border-y);color:rgba(255,107,26,.7)}
+.service-arrow{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--muted);
+  transition:background .3s,border-color .3s,color .3s,transform .3s
+}
+.service-card:hover .service-arrow{background:var(--yellow);border-color:var(--yellow);color:var(--black);transform:rotate(45deg)}
+
+/* pipeline visual */
+.pipeline-section{
+  background:var(--surface);border:1px solid var(--border);
+  padding:40px 48px;position:relative;overflow:hidden
+}
+.pipeline-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+.pipeline-title{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+.pipeline-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.pipeline-flow::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,var(--yellow),rgba(255,107,26,.2));z-index:0}
+.pipeline-node{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;padding:0 12px}
+.pipeline-node-dot{
+  width:56px;height:56px;border:1.5px solid var(--yellow);
+  background:var(--black);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  position:relative
+}
+.pipeline-node-dot::before{content:'';position:absolute;inset:-6px;border:1px solid rgba(255,107,26,.15)}
+.pipeline-node-dot svg{opacity:.9}
+.pipeline-node-label{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:6px}
+.pipeline-node-sub{font-size:12px;color:var(--muted);line-height:1.5;font-weight:300}
+
+
+
+/* ── COMMUNITY ── */
+#community{
+  padding:120px 5vw;
+  background:var(--black2);
+  position:relative;overflow:hidden
+}
+#community::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+#community::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(255,107,26,.04) 0%,transparent 65%);pointer-events:none}
+
+.community-inner{max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+.community-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.community-left{}
+.community-left p{font-size:16px;line-height:1.85;color:rgba(255,255,255,.55);font-weight:300;margin-top:24px}
+
+.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.community-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:28px 24px;
+  transition:border-color .3s,background .3s
+}
+.community-card:hover{border-color:var(--border-y);background:#141416}
+.community-card-icon{margin-bottom:16px}
+.community-card-title{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px}
+.community-card-desc{font-size:13px;line-height:1.7;color:var(--muted);font-weight:300}
+.community-card.wide{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.community-card.wide .community-card-icon{margin-bottom:0;flex-shrink:0}
+
+/* sectors strip */
+.sectors-strip{margin-top:48px;padding-top:40px;border-top:1px solid var(--border)}
+.sectors-label{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.sectors-list{display:flex;flex-wrap:wrap;gap:8px}
+.sector-pill{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 16px;border:1px solid var(--border);color:var(--muted);
+  transition:border-color .25s,color .25s,background .25s
+}
+.sector-pill:hover{border-color:var(--border-y);color:var(--yellow);background:rgba(255,107,26,.05)}
+
+
+
+/* ── CONTACT ── */
+#contact{padding:120px 5vw;max-width:var(--max);margin:0 auto}
+
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.contact-left{}
+.contact-left p{font-size:16px;line-height:1.85;color:rgba(255,255,255,.55);font-weight:300;margin-top:24px;margin-bottom:36px}
+
+.contact-detail{display:flex;flex-direction:column;gap:16px}
+.contact-line{
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+  padding:16px 20px;border:1px solid var(--border);
+  transition:border-color .25s,color .25s
+}
+.contact-line:hover{border-color:var(--border-y);color:var(--yellow)}
+.contact-line-icon{width:32px;height:32px;border:1px solid var(--border-y);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.contact-form{background:var(--surface);border:1px solid var(--border);padding:40px}
+.form-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:8px}
+.form-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-group label{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;background:var(--black2);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:300;
+  padding:14px 16px;outline:none;
+  transition:border-color .25s;resize:none
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{border-color:var(--border-y)}
+.form-group textarea{height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-submit{
+  width:100%;background:var(--yellow);color:var(--black);
+  font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:18px;border:none;cursor:none;
+  transition:background .25s,transform .2s;margin-top:8px
+}
+.btn-submit:hover{background:#fff;transform:translateY(-1px)}
+
+
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black2);border-top:1px solid var(--border);
+  padding:60px 5vw 32px
+}
+.footer-inner{max-width:var(--max);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-logo-idr{font-family:var(--font-serif);font-size:18px;letter-spacing:4px;color:#fff}
+.footer-brand p{font-size:13px;line-height:1.8;color:var(--muted);font-weight:300;max-width:260px}
+.footer-links-group h4{font-family:var(--font-mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px}
+.footer-links-group ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links-group a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .25s}
+.footer-links-group a:hover{color:var(--text)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--border)}
+.footer-bottom span{font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.footer-bottom-links{display:flex;gap:24px}
+.footer-bottom-links a{font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s}
+.footer-bottom-links a:hover{color:var(--yellow)}
+
+
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* Fallback: if JS fails or observer doesn't fire, show everything */
+@media (prefers-reduced-motion: reduce) {
+  .reveal{opacity:1;transform:none}
+}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.22s}
+.reveal-delay-3{transition-delay:.36s}
+.reveal-delay-4{transition-delay:.5s}
+
+
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  #hero{grid-template-columns:1fr;padding-top:100px}
+  .hero-right{display:none}
+  .about-grid,.services-grid,.community-layout,.contact-layout{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .community-card.wide{grid-column:span 1;grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .pipeline-flow{grid-template-columns:1fr 1fr;gap:24px}
+  .pipeline-section::before{display:none}
+  .pipeline-flow::before{display:none}
+  .nav-links{display:none}
+  .community-grid{grid-template-columns:1fr}
+  .community-card.wide{grid-column:span 1}
+}
+@media(max-width:600px){
+  nav{padding:0 6vw}
+  .btn-nav-cta{display:none}
+  .hero-h1{font-size:2.6rem}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-burger{display:flex}
+}
+
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="hero-blob"></div>
+
+
+
+<!-- ════ NAV ════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="shield" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <path d="M45,4 L80,4 L80,54 Q80,76 45,88 Q10,76 10,54 L10,4 Z" fill="#1A1A1A"/>
+      <path d="M45,13 L71,13 L71,53 Q71,70 45,80 Q19,70 19,53 L19,13 Z" fill="#FF6B1A"/>
+      <g transform="translate(45,45)">
+        <polygon points="0,-17 17,-8.5 0,0 -17,-8.5" fill="none" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="-17,-8.5 0,0 0,17 -17,8.5" fill="#09090b" fill-opacity="0.2" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="17,-8.5 0,0 0,17 17,8.5" fill="#09090b" fill-opacity="0.1" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="nav-wordmark">
+      <span class="nav-wordmark-idr">IDR</span>
+      <span class="nav-wordmark-sub">Institute of Digital Risk</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav-ghost">Log In</button>
+    <button class="btn-nav-cta">Register Interest →</button>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot">✦</span>
+      <span class="badge-text">UK University Partnership · Industry-Led</span>
+    </div>
+    <h1 class="hero-h1">
+      Advancing<br/>
+      the Future of<br/>
+      <span class="accent">Digital Risk.</span>
+    </h1>
+    <p class="hero-sub">IDR trains and deploys the next generation of digital risk practitioners — combining rigorous academic insight with real-world industry practice to meet the demands of regulated, high-consequence environments.</p>
+    <div class="hero-actions">
+      <button class="btn-cta-main">
+        Explore Programs
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-secondary">Hire Talent →</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <span>FS</span><span>CI</span><span>NI</span><span>+</span>
+      </div>
+      <div class="trust-text"><strong>Financial Services · Critical Infrastructure</strong><br/>deploying IDR-trained practitioners</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-main">
+      <div class="float-badge">Now Enrolling</div>
+      <div class="robot-scene">
+        <div class="glow-ring"></div>
+        <div class="glow-ring"></div>
+        <svg width="300" height="260" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;overflow:visible">
+          <defs>
+            <filter id="oglow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feComposite in="SourceGraphic" in2="b" operator="over"/>
+            </filter>
+            <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="10"/>
+            </filter>
+            <clipPath id="rclip">
+              <rect x="105" y="60" width="90" height="200"/>
+            </clipPath>
+          </defs>
+          <!-- floor shadow -->
+          <ellipse id="floor-shadow" cx="150" cy="232" rx="48" ry="8" fill="#FF6B1A" opacity="0" filter="url(#sglow)"/>
+          <!-- CUBE LEFT -->
+          <g id="cube-left">
+            <polygon points="150,58 88,92 150,126" fill="rgba(255,107,26,0.07)" stroke="#FF6B1A" stroke-width="1.5" stroke-linejoin="round"/>
+            <polygon points="88,92 150,126 150,194 88,160" fill="rgba(255,107,26,0.11)" stroke="#FF6B1A" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <!-- CUBE RIGHT -->
+          <g id="cube-right">
+            <polygon points="150,58 212,92 150,126" fill="rgba(255,107,26,0.04)" stroke="#FF6B1A" stroke-width="1.5" stroke-linejoin="round"/>
+            <polygon points="212,92 150,126 150,194 212,160" fill="rgba(255,107,26,0.07)" stroke="#FF6B1A" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <!-- back dashed edges -->
+          <line x1="150" y1="58"  x2="150" y2="126" stroke="rgba(255,107,26,.2)" stroke-width=".7" stroke-dasharray="5,4"/>
+          <line x1="88"  y1="160" x2="150" y2="126" stroke="rgba(255,107,26,.2)" stroke-width=".7" stroke-dasharray="5,4"/>
+          <line x1="212" y1="160" x2="150" y2="126" stroke="rgba(255,107,26,.2)" stroke-width=".7" stroke-dasharray="5,4"/>
+          <!-- CRACK -->
+          <path id="crack" d="M150,58 L147,80 L154,100 L145,120 L150,134 L147,162 L150,194"
+            fill="none" stroke="#FF6B1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            opacity="0" filter="url(#oglow)"/>
+          <!-- ENERGY BURST -->
+          <g id="burst" opacity="0" filter="url(#oglow)">
+            <line x1="150" y1="126" x2="122" y2="98"  stroke="#FF6B1A" stroke-width="1.8" opacity=".9"/>
+            <line x1="150" y1="126" x2="178" y2="98"  stroke="#FF6B1A" stroke-width="1.8" opacity=".9"/>
+            <line x1="150" y1="126" x2="112" y2="126" stroke="#FF6B1A" stroke-width="1.4" opacity=".7"/>
+            <line x1="150" y1="126" x2="188" y2="126" stroke="#FF6B1A" stroke-width="1.4" opacity=".7"/>
+            <line x1="150" y1="126" x2="130" y2="152" stroke="#FF6B1A" stroke-width="1.1" opacity=".5"/>
+            <line x1="150" y1="126" x2="170" y2="152" stroke="#FF6B1A" stroke-width="1.1" opacity=".5"/>
+            <line x1="150" y1="126" x2="150" y2="90"  stroke="#FF6B1A" stroke-width="1.3" opacity=".6"/>
+          </g>
+          <!-- SPARKS -->
+          <circle class="sp" cx="130" cy="90"  r="0" fill="#FF6B1A" style="animation-delay:.04s"/>
+          <circle class="sp" cx="170" cy="84"  r="0" fill="#fff"    style="animation-delay:.09s"/>
+          <circle class="sp" cx="112" cy="118" r="0" fill="#FF6B1A" style="animation-delay:.07s"/>
+          <circle class="sp" cx="188" cy="112" r="0" fill="#FF6B1A" style="animation-delay:.14s"/>
+          <circle class="sp" cx="140" cy="72"  r="0" fill="#fff"    style="animation-delay:.02s"/>
+          <circle class="sp" cx="162" cy="78"  r="0" fill="#FF6B1A" style="animation-delay:.11s"/>
+          <circle class="sp" cx="120" cy="146" r="0" fill="#fff"    style="animation-delay:.06s"/>
+          <circle class="sp" cx="180" cy="142" r="0" fill="#FF6B1A" style="animation-delay:.13s"/>
+          <!-- ROBOT -->
+          <g id="robot-g" clip-path="url(#rclip)" style="transform:translateY(70px);opacity:0">
+            <!-- legs -->
+            <rect x="136" y="200" width="11" height="15" rx="3" fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <rect x="153" y="200" width="11" height="15" rx="3" fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <!-- feet -->
+            <rect x="133" y="212" width="17" height="6"  rx="2.5" fill="#111" stroke="#FF6B1A" stroke-width="1.1"/>
+            <rect x="150" y="212" width="17" height="6"  rx="2.5" fill="#111" stroke="#FF6B1A" stroke-width="1.1"/>
+            <!-- body -->
+            <rect x="127" y="152" width="46" height="50" rx="6" fill="#111" stroke="#FF6B1A" stroke-width="1.6"/>
+            <!-- chest panel -->
+            <rect x="135" y="160" width="30" height="24" rx="3" fill="none" stroke="rgba(255,107,26,.4)" stroke-width="1"/>
+            <!-- chest core -->
+            <circle cx="150" cy="172" r="5"  fill="#FF6B1A" opacity=".95"/>
+            <circle cx="150" cy="172" r="8"  fill="none" stroke="#FF6B1A" stroke-width=".7" opacity=".3"/>
+            <line x1="137" y1="166" x2="163" y2="166" stroke="rgba(255,107,26,.22)" stroke-width=".8"/>
+            <line x1="137" y1="178" x2="163" y2="178" stroke="rgba(255,107,26,.22)" stroke-width=".8"/>
+            <!-- left arm -->
+            <rect x="101" y="155" width="25" height="10" rx="4" fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <circle cx="101" cy="160" r="7"  fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <line x1="95"  y1="155" x2="90"  y2="150" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <line x1="94"  y1="160" x2="88"  y2="159" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <line x1="95"  y1="165" x2="90"  y2="170" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- right arm -->
+            <rect x="174" y="155" width="25" height="10" rx="4" fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <circle cx="199" cy="160" r="7"  fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <line x1="205" y1="155" x2="210" y2="150" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <line x1="206" y1="160" x2="212" y2="159" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <line x1="205" y1="165" x2="210" y2="170" stroke="#FF6B1A" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- neck -->
+            <rect x="144" y="142" width="12" height="11" rx="2.5" fill="#111" stroke="#FF6B1A" stroke-width="1.2"/>
+            <!-- head -->
+            <rect x="125" y="102" width="50" height="42" rx="9" fill="#111" stroke="#FF6B1A" stroke-width="1.8"/>
+            <!-- ear panels -->
+            <rect x="117" y="111" width="9"  height="22" rx="2.5" fill="#111" stroke="#FF6B1A" stroke-width="1.1"/>
+            <rect x="174" y="111" width="9"  height="22" rx="2.5" fill="#111" stroke="#FF6B1A" stroke-width="1.1"/>
+            <!-- eyes -->
+            <ellipse id="eye-l" cx="141" cy="120" rx="6" ry="4" fill="#FF6B1A" opacity=".95"/>
+            <ellipse id="eye-r" cx="159" cy="120" rx="6" ry="4" fill="#FF6B1A" opacity=".95"/>
+            <circle cx="141" cy="120" r="2"   fill="#fff" opacity=".85"/>
+            <circle cx="159" cy="120" r="2"   fill="#fff" opacity=".85"/>
+            <circle cx="143" cy="118" r="1"   fill="#fff" opacity=".6"/>
+            <circle cx="161" cy="118" r="1"   fill="#fff" opacity=".6"/>
+            <!-- mouth -->
+            <rect x="138" y="132" width="24" height="4" rx="2" fill="none" stroke="#FF6B1A" stroke-width="1.1"/>
+            <circle cx="143" cy="134" r="1.2" fill="#FF6B1A" opacity=".65"/>
+            <circle cx="150" cy="134" r="1.2" fill="#FF6B1A" opacity=".65"/>
+            <circle cx="157" cy="134" r="1.2" fill="#FF6B1A" opacity=".65"/>
+            <!-- antenna -->
+            <line x1="150" y1="102" x2="150" y2="86" stroke="#FF6B1A" stroke-width="1.5"/>
+            <circle cx="150" cy="82" r="4.5"  fill="#FF6B1A" opacity=".95"/>
+            <circle id="ant-ping" cx="150" cy="82" r="3" fill="none" stroke="#FF6B1A" stroke-width="1" opacity="0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-card-body">
+        <div class="hero-card-label">Featured Programme</div>
+        <div class="hero-card-title">Digital Risk Practitioner — Bootcamp Cohort 2025</div>
+        <div class="hero-card-meta">
+          <span>12 weeks</span>
+          <span>Industry mentors</span>
+          <span>Live deployment</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats-row">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-lbl">Service Pillars</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">UK</div>
+        <div class="stat-lbl">University Partner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AI</div>
+        <div class="stat-lbl">Risk Ready</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ════ MARQUEE ════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Digital Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Cyber Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>AI Governance</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>NIST Framework</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>ISO 27001</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>NIS2</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Technology Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Financial Services</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Critical Infrastructure</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Digital Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Cyber Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>AI Governance</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>NIST Framework</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>ISO 27001</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>NIS2</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Technology Risk</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Financial Services</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span>Critical Infrastructure</span>
+  </div>
+</div>
+
+
+
+<!-- ════ ABOUT ════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-eyebrow reveal">About IDR</p>
+      <h2 class="section-heading reveal reveal-delay-1">Where Academic<br/>Insight Meets<br/><span class="accent">Industry Practice.</span></h2>
+      <div class="about-body reveal reveal-delay-2">
+        <p>The <strong>Institute of Digital Risk</strong> is an industry-led training and deployment institute purpose-built for digital, cyber and technology risk roles. We exist to bridge the critical gap between academic rigour and the practical demands of regulated, high-consequence environments — equipping practitioners with knowledge and hands-on capability that organisations genuinely need.</p>
+        <p>Through our <strong>UK university partnership</strong>, IDR draws on cutting-edge academic research and translates it into real-world, deployable expertise. Every programme is grounded in live industry projects, emerging threat landscapes, and the evolving frameworks governing digital risk across financial services, critical national infrastructure and beyond.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-card reveal reveal-delay-1">
+        <div class="about-card-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <g transform="translate(13,13)">
+              <polygon points="0,-10 10,-5 0,0 -10,-5" fill="none" stroke="#FF6B1A" stroke-width="1.4"/>
+              <polygon points="-10,-5 0,0 0,10 -10,5" fill="rgba(255,107,26,.1)" stroke="#FF6B1A" stroke-width="1.4"/>
+              <polygon points="10,-5 0,0 0,10 10,5" fill="rgba(255,107,26,.05)" stroke="#FF6B1A" stroke-width="1.4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="about-card-title">Positioning</div>
+        <div class="about-card-value">Industry-Led. Academically Grounded.</div>
+      </div>
+      <div class="about-card reveal reveal-delay-2">
+        <div class="about-card-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="3" y="6" width="20" height="14" rx="1.5" stroke="#FF6B1A" stroke-width="1.4"/>
+            <line x1="3" y1="11" x2="23" y2="11" stroke="#FF6B1A" stroke-width="1.2"/>
+            <line x1="13" y1="6" x2="13" y2="20" stroke="#FF6B1A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="about-card-title">Focus Areas</div>
+        <div class="about-card-value">Digital · Cyber · Technology Risk</div>
+      </div>
+      <div class="about-card reveal reveal-delay-3">
+        <div class="about-card-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="9" stroke="#FF6B1A" stroke-width="1.4"/>
+            <line x1="13" y1="4" x2="13" y2="22" stroke="#FF6B1A" stroke-width="1"/>
+            <ellipse cx="13" cy="13" rx="4.5" ry="9" stroke="#FF6B1A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="about-card-title">Reach</div>
+        <div class="about-card-value">UK University Partnership &amp; Global Deployment</div>
+      </div>
+      <div class="about-card reveal reveal-delay-4">
+        <div class="about-card-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M13 3 L23 8 L23 18 L13 23 L3 18 L3 8 Z" stroke="#FF6B1A" stroke-width="1.4"/>
+            <path d="M13 8 L18 10.5 L18 15.5 L13 18 L8 15.5 L8 10.5 Z" stroke="#FF6B1A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="about-card-title">Environment</div>
+        <div class="about-card-value">Regulated &amp; High-Consequence Sectors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════ SERVICES ════ -->
+<section id="services">
+  <div class="services-header">
+    <p class="section-eyebrow reveal">What We Do</p>
+    <h2 class="section-heading reveal reveal-delay-1">Our Core<br/><span class="dim">Service Model.</span></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect x="4" y="4" width="28" height="28" rx="2" stroke="#FF6B1A" stroke-width="1.4"/>
+          <line x1="4" y1="13" x2="32" y2="13" stroke="#FF6B1A" stroke-width="1"/>
+          <line x1="14" y1="13" x2="14" y2="32" stroke="#FF6B1A" stroke-width="1"/>
+          <circle cx="9" cy="8.5" r="1.5" fill="#FF6B1A"/>
+          <circle cx="9" cy="22" r="1.5" fill="#FF6B1A"/>
+          <circle cx="23" cy="22" r="1.5" fill="#FF6B1A"/>
+        </svg>
+      </div>
+      <div class="service-title">Academy</div>
+      <div class="service-desc">Structured training programmes and intensive bootcamps for students and working professionals. Covering digital risk, cyber, technology risk management and AI governance — delivered through academic partnership and live industry context.</div>
+      <div class="service-tags">
+        <span class="service-tag">Bootcamps</span>
+        <span class="service-tag">CPD</span>
+        <span class="service-tag">Cohort Learning</span>
+        <span class="service-tag">Certifications</span>
+      </div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <g transform="translate(18,18)">
+            <polygon points="0,-13 13,-6.5 0,0 -13,-6.5" fill="none" stroke="#FF6B1A" stroke-width="1.4"/>
+            <polygon points="-13,-6.5 0,0 0,13 -13,6.5" fill="rgba(255,107,26,.08)" stroke="#FF6B1A" stroke-width="1.4"/>
+            <polygon points="13,-6.5 0,0 0,13 13,6.5" fill="rgba(255,107,26,.04)" stroke="#FF6B1A" stroke-width="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="service-title">Innovation &amp; Incubation</div>
+      <div class="service-desc">Developing proprietary intellectual property, future risk models and AI governance frameworks. IDR's incubation track gives practitioners the space to build next-generation tools at the frontier of digital risk and emerging technology.</div>
+      <div class="service-tags">
+        <span class="service-tag">IP Development</span>
+        <span class="service-tag">AI Risk Models</span>
+        <span class="service-tag">R&amp;D Projects</span>
+        <span class="service-tag">Innovation Lab</span>
+      </div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M18 4 L32 10 L32 26 L18 32 L4 26 L4 10 Z" stroke="#FF6B1A" stroke-width="1.4"/>
+          <path d="M18 10 L26 14 L26 22 L18 26 L10 22 L10 14 Z" stroke="#FF6B1A" stroke-width="1"/>
+          <circle cx="18" cy="18" r="3" stroke="#FF6B1A" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="service-title">Advisory Services</div>
+      <div class="service-desc">Helping organisations implement and operationalise leading risk frameworks across regulated sectors. Our advisors bring lived practitioner experience to embed frameworks like NIST, ISO 27001 and NIS2 into working business environments.</div>
+      <div class="service-tags">
+        <span class="service-tag">NIST</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">NIS2</span>
+        <span class="service-tag">Risk Strategy</span>
+      </div>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- Pipeline visual -->
+  <div class="pipeline-section reveal">
+    <div class="pipeline-title">The IDR Pipeline — Train · Hire · Innovate · Deploy</div>
+    <div class="pipeline-flow">
+      <div class="pipeline-node">
+        <div class="pipeline-node-dot">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="3" y="3" width="16" height="16" rx="1" stroke="#FF6B1A" stroke-width="1.3"/>
+            <line x1="3" y1="8" x2="19" y2="8" stroke="#FF6B1A" stroke-width="1"/>
+            <line x1="8" y1="8" x2="8" y2="19" stroke="#FF6B1A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="pipeline-node-label">Train</div>
+        <div class="pipeline-node-sub">Structured programmes with academic depth</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="pipeline-node-dot">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="8" r="4" stroke="#FF6B1A" stroke-width="1.3"/>
+            <path d="M3 19 Q4 13 11 12 Q18 13 19 19" stroke="#FF6B1A" stroke-width="1.3" fill="none"/>
+          </svg>
+        </div>
+        <div class="pipeline-node-label">Hire</div>
+        <div class="pipeline-node-sub">Connecting organisations with verified practitioners</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="pipeline-node-dot">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <g transform="translate(11,11)">
+              <polygon points="0,-7 7,-3.5 0,0 -7,-3.5" fill="none" stroke="#FF6B1A" stroke-width="1.3"/>
+              <polygon points="-7,-3.5 0,0 0,7 -7,3.5" fill="none" stroke="#FF6B1A" stroke-width="1.3"/>
+              <polygon points="7,-3.5 0,0 0,7 7,3.5" fill="none" stroke="#FF6B1A" stroke-width="1.3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="pipeline-node-label">Innovate</div>
+        <div class="pipeline-node-sub">Building IP and next-gen risk models</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="pipeline-node-dot">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M11 3 L19 7 L19 15 L11 19 L3 15 L3 7 Z" stroke="#FF6B1A" stroke-width="1.3"/>
+            <path d="M11 7 L15 9 L15 13 L11 15 L7 13 L7 9 Z" stroke="#FF6B1A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="pipeline-node-label">Deploy</div>
+        <div class="pipeline-node-sub">Embedding practitioners into regulated environments</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════ COMMUNITY ════ -->
+<section id="community">
+  <div class="community-inner">
+    <div class="community-layout">
+      <div class="community-left">
+        <p class="section-eyebrow reveal">Who We Serve</p>
+        <h2 class="section-heading reveal reveal-delay-1">A Community<br/>Built for<br/><span class="accent">Risk Professionals.</span></h2>
+        <p class="reveal reveal-delay-2">IDR brings together students, early-career professionals and senior practitioners across sectors where digital and cyber risk carries real consequence. Our community is defined by rigour, ambition and a commitment to evidence-based practice.</p>
+
+        <div class="sectors-strip reveal reveal-delay-3">
+          <div class="sectors-label">Sectors We Serve</div>
+          <div class="sectors-list">
+            <span class="sector-pill">Financial Services</span>
+            <span class="sector-pill">Critical Infrastructure</span>
+            <span class="sector-pill">Banking &amp; Insurance</span>
+            <span class="sector-pill">Energy &amp; Utilities</span>
+            <span class="sector-pill">Government &amp; Defence</span>
+            <span class="sector-pill">Healthcare</span>
+            <span class="sector-pill">Telecoms</span>
+            <span class="sector-pill">Fintech</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="community-right">
+        <div class="community-grid">
+          <div class="community-card reveal">
+            <div class="community-card-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="10" r="5" stroke="#FF6B1A" stroke-width="1.4"/>
+                <path d="M4 24 Q5 17 14 16 Q23 17 24 24" stroke="#FF6B1A" stroke-width="1.4" fill="none"/>
+              </svg>
+            </div>
+            <div class="community-card-title">Students</div>
+            <div class="community-card-desc">Undergraduates and postgraduates seeking to enter digital and cyber risk with a structured, industry-recognised pathway.</div>
+          </div>
+          <div class="community-card reveal reveal-delay-1">
+            <div class="community-card-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="4" y="8" width="20" height="14" rx="1.5" stroke="#FF6B1A" stroke-width="1.4"/>
+                <line x1="4" y1="13" x2="24" y2="13" stroke="#FF6B1A" stroke-width="1"/>
+                <path d="M10 4 L18 4 L18 8 L10 8 Z" stroke="#FF6B1A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="community-card-title">Early-Career Professionals</div>
+            <div class="community-card-desc">Those 1–5 years into risk or technology careers looking to specialise, upskill and accelerate into senior roles.</div>
+          </div>
+          <div class="community-card wide reveal reveal-delay-2">
+            <div class="community-card-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M18 4 L32 10 L32 26 L18 32 L4 26 L4 10 Z" stroke="#FF6B1A" stroke-width="1.4"/>
+                <circle cx="18" cy="18" r="5" stroke="#FF6B1A" stroke-width="1.2"/>
+                <line x1="18" y1="4" x2="18" y2="13" stroke="#FF6B1A" stroke-width="1" stroke-dasharray="2,2"/>
+                <line x1="18" y1="23" x2="18" y2="32" stroke="#FF6B1A" stroke-width="1" stroke-dasharray="2,2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="community-card-title">Experienced Practitioners</div>
+              <div class="community-card-desc">Senior professionals in financial services, critical infrastructure and regulated sectors seeking to deepen expertise in AI risk, emerging frameworks and digital governance at an advanced level.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════ CONTACT ════ -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <p class="section-eyebrow reveal">Get In Touch</p>
+      <h2 class="section-heading reveal reveal-delay-1">Ready to<br/><span class="accent">Get Started?</span></h2>
+      <p class="reveal reveal-delay-2">Whether you're looking to enrol, hire IDR-trained talent, or explore a partnership — we'd like to hear from you. Register your interest and a member of the IDR team will be in touch.</p>
+      <div class="contact-detail reveal reveal-delay-3">
+        <div class="contact-line">
+          <div class="contact-line-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1" stroke="#FF6B1A" stroke-width="1.2"/><path d="M1 4.5 L7 8.5 L13 4.5" stroke="#FF6B1A" stroke-width="1.2" fill="none"/></svg>
+          </div>
+          <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b434e4747446b4245585f425f5e5f4e444d4f424c425f4a475942584005484446">[email&#160;protected]</a>
+        </div>
+        <div class="contact-line">
+          <div class="contact-line-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#FF6B1A" stroke-width="1.2"/><line x1="7" y1="1.5" x2="7" y2="12.5" stroke="#FF6B1A" stroke-width="1"/><line x1="1.5" y1="7" x2="12.5" y2="7" stroke="#FF6B1A" stroke-width="1"/></svg>
+          </div>
+          instituteofdigitalrisk.com
+        </div>
+        <div class="contact-line">
+          <div class="contact-line-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5 C4.5 1.5 2.5 3.5 2.5 6 C2.5 9.5 7 12.5 7 12.5 C7 12.5 11.5 9.5 11.5 6 C11.5 3.5 9.5 1.5 7 1.5Z" stroke="#FF6B1A" stroke-width="1.2"/><circle cx="7" cy="6" r="1.5" stroke="#FF6B1A" stroke-width="1"/></svg>
+          </div>
+          London, United Kingdom
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-1">
+      <div class="form-title">Register Your Interest</div>
+      <div class="form-sub">We'll be in touch within 2 working days</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Jane"/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Smith"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@company.com"/>
+      </div>
+      <div class="form-group">
+        <label for="org">Organisation</label>
+        <input type="text" id="org" placeholder="Your organisation"/>
+      </div>
+      <div class="form-group">
+        <label for="interest">I am interested in</label>
+        <select id="interest">
+          <option value="">Select an option</option>
+          <option>Enrolling in a programme</option>
+          <option>Hiring IDR talent</option>
+          <option>Advisory Services</option>
+          <option>Partnership / University</option>
+          <option>Other enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us a little about what you're looking for…"></textarea>
+      </div>
+      <button class="btn-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 90 90" height="32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45,4 L80,4 L80,54 Q80,76 45,88 Q10,76 10,54 L10,4 Z" fill="#1A1A1A"/>
+            <path d="M45,13 L71,13 L71,53 Q71,70 45,80 Q19,70 19,53 L19,13 Z" fill="#FF6B1A"/>
+            <g transform="translate(45,45)">
+              <polygon points="0,-17 17,-8.5 0,0 -17,-8.5" fill="none" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="-17,-8.5 0,0 0,17 -17,8.5" fill="#09090b" fill-opacity="0.2" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="17,-8.5 0,0 0,17 17,8.5" fill="#09090b" fill-opacity="0.1" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="footer-logo-idr">IDR</span>
+        </div>
+        <p>The Institute of Digital Risk — training and deploying the next generation of digital risk practitioners for high-consequence, regulated environments.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Institute</h4>
+        <ul>
+          <li><a href="#about">About IDR</a></li>
+          <li><a href="#services">Our Model</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#">Partnerships</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="#">Academy</a></li>
+          <li><a href="#">Innovation Track</a></li>
+          <li><a href="#">Advisory</a></li>
+          <li><a href="#">CPD &amp; Upskilling</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Institute of Digital Risk. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.service-card,.about-card,.community-card,.stat-card,.sector-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.width='58px';ring.style.height='58px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='38px';ring.style.height='38px';});
+});
+
+// Navbar scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+
+// Mobile nav burger
+const burger=document.getElementById('navBurger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{navLinks.classList.toggle('open');});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.01,rootMargin:'0px 0px -20px 0px'});
+reveals.forEach(el=>obs.observe(el));
+// Safety fallback: force all reveals visible after 2.5s (handles sandboxed previews)
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));},2500);
+
+</script>
+</body>
+</html>
